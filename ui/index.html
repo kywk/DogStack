@@ -12,7 +12,7 @@ body { margin: 0; background: #f5f7fa; color: #1c293b; font: 14px/1.6 Inter, "No
 main { max-width: 1280px; margin: 0 auto; padding: 24px; }
 .demo { margin-top: 40px; }
 .demo > h2 { margin: 0 0 12px; font-size: 18px; }
-input, select, .btn { padding: 0 12px; border: 1px solid #b9c4d0; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+input, select, .btn { padding: 0 12px; min-height: 36px; border: 1px solid #b9c4d0; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
 .btn { min-height: 36px; font-weight: 600; cursor: pointer; }
 .btn.primary { border-color: var(--ds-accent); background: var(--ds-accent); color: #fff; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -51,7 +51,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
     </div>
     <div class="ds-toolbar-end">
       <input type="search" aria-label="搜尋" placeholder="搜尋">
-      <select aria-label="來源"><option>所有來源</option></select>
+      <select id="source" aria-label="來源"><option>所有來源</option><optgroup label="內建"><option>報案入口</option><option>電子郵件</option></optgroup><optgroup label="外部"><option>議題追蹤系統</option><option disabled>尚未連線的來源</option></optgroup></select>
       <label class="ds-check"><input type="checkbox">只看未讀</label>
       <button class="btn primary" type="button">新增工作</button>
     </div>

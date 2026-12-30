@@ -1,5 +1,5 @@
 /*
- * DogStack 1.0.0 — 跨專案共用元件庫
+ * DogStack 1.1.0 — 跨專案共用元件庫
  * 本檔由 DogStack repo 同步，請勿在各專案手改。改動流程見該 repo 的 AGENTS.md。
  *
  * 嚴格共用：--ds-* 尺寸變數、版面與元件結構。各專案不得覆寫。
@@ -20,6 +20,10 @@
   --ds-card-line: #d5dde5;
   --ds-hover: #f1f4f8;
   --ds-focus: #245fba;
+  /* 圖片內的顏色無法引用變數。深色底改用下方的淺色版。 */
+  --ds-chevron: var(--ds-chevron-dark);
+  --ds-chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233d4d60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  --ds-chevron-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e2edf6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
   --ds-info: #234a76;
   --ds-info-soft: #e8eff8;
   --ds-success: #146447;
@@ -86,6 +90,30 @@
 .ds-toolbar input[type="search"] { width: 200px; max-width: 100%; }
 .ds-toolbar .ds-check { display: inline-flex; align-items: center; gap: 6px; min-height: var(--ds-control); margin: 0; color: var(--ds-muted); font: 500 var(--ds-text-small)/1.4 var(--ds-font); cursor: pointer; }
 .ds-toolbar .ds-check input { width: 16px; height: 16px; min-height: 0; margin: 0; }
+
+/* ---------- 下拉選單：直接套用在原生 select，不需加類別。加 ds-native 可排除 ---------- */
+:root select:not([multiple], [size], .ds-native) { appearance: none; padding-right: 34px; background-image: var(--ds-chevron); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px 16px; text-overflow: ellipsis; cursor: pointer; }
+:root select:not([multiple], [size], .ds-native):disabled { cursor: not-allowed; }
+.ds-toolbar select { min-width: 120px; max-width: 240px; }
+
+/* 支援的瀏覽器由 CSS 繪製選項清單。觸控裝置沿用系統選單。 */
+@supports (appearance: base-select) {
+  @media (hover: hover) and (pointer: fine) {
+    :root select:not([multiple], [size], .ds-native),
+    :root select:not([multiple], [size], .ds-native)::picker(select) { appearance: base-select; }
+    :root select:not([multiple], [size], .ds-native) { align-items: center; overflow: hidden; white-space: nowrap; }
+    :root select:not([multiple], [size], .ds-native)::picker-icon { display: none; }
+    :root select:not([multiple], [size], .ds-native)::picker(select) { width: max-content; max-width: min(420px, 100vw - 24px); max-height: min(340px, 60vh); margin-block: 4px; padding: 4px; border: 1px solid var(--ds-line); border-radius: 10px; background: var(--ds-surface); box-shadow: 0 8px 24px #0f1f3326; color: var(--ds-text); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+    :root select:not([multiple], [size], .ds-native) option { display: flex; align-items: center; gap: 12px; min-height: 34px; padding: 6px 10px; border: 0; border-radius: 6px; background: none; color: var(--ds-text); font: 400 var(--ds-text-body)/1.5 var(--ds-font); letter-spacing: 0; text-align: start; text-indent: 0; white-space: normal; overflow-wrap: break-word; cursor: pointer; outline: none; }
+    :root select:not([multiple], [size], .ds-native) option::checkmark { content: ""; order: 1; flex: none; width: 12px; height: 6px; margin: -4px 2px 0 auto; border: solid var(--ds-accent); border-width: 0 0 2px 2px; rotate: -45deg; }
+    :root select:not([multiple], [size], .ds-native) option:checked { color: var(--ds-accent-strong); font-weight: 600; }
+    :root select:not([multiple], [size], .ds-native) option:is(:hover, :focus):not(:disabled) { background: var(--ds-hover); }
+    :root select:not([multiple], [size], .ds-native) option:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: -2px; }
+    :root select:not([multiple], [size], .ds-native) option:disabled { color: var(--ds-muted); cursor: not-allowed; }
+    :root select:not([multiple], [size], .ds-native) optgroup { padding: 0; color: var(--ds-muted); text-indent: 4px; font: 600 var(--ds-text-meta)/1.5 var(--ds-font); }
+    :root select:not([multiple], [size], .ds-native) optgroup + optgroup { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--ds-line); }
+  }
+}
 
 /* ---------- 面板：一層白底。面板內用分隔線，不再放一層卡片 ---------- */
 .ds-panel { min-width: 0; margin: 0; padding: 20px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-panel); background: var(--ds-surface); box-shadow: none; }
@@ -175,6 +203,7 @@
   .ds-board .ds-lane { min-height: 0; }
 }
 @media (forced-colors: active) {
+  :root select:not([multiple], [size], .ds-native) { appearance: auto; padding-right: 4px; background-image: none; }
   .ds-tabs .ds-tab:is([aria-current="page"], [aria-current="true"], [aria-selected="true"]) { border-bottom-color: Highlight; }
   .ds-switch .ds-option:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) { outline: 2px solid Highlight; }
   .ds-board .ds-lane[data-drop] { outline-color: Highlight; }

@@ -1,5 +1,5 @@
 ---
-design-version: 1.0.0
+design-version: 1.1.0
 applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 ---
 
@@ -56,6 +56,7 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 | 頁首 | 頁面名稱與頁面層級動作 | `.ds-head > h1.ds-title + .ds-actions`，說明用 `.ds-lead` |
 | 分頁 | 同一對象的不同任務或設定 | `.ds-tabs > .ds-tab`，圖示在前。換網址用 `<nav>`、`<a>` 與 `aria-current="page"`；原地切換用 `role="tablist"`、`role="tab"` 與 `aria-selected` |
 | 切換鈕 | 同一份資料換檢視方式 | `.ds-switch > button.ds-option[aria-pressed]` |
+| 下拉選單 | 從固定選項擇一 | 原生 `<select>`，不需加類別。隱形疊放等特殊用途加 `.ds-native` 排除 |
 | 工具列 | 左側範圍，右側搜尋、篩選、主要動作 | `.ds-toolbar > … + .ds-toolbar-end` |
 | 面板 | 一組內容 | `.ds-panel > .ds-panel-head` |
 | 詳情 | 主內容加右側資訊 | `.ds-detail > main + aside`，屬性用 `dl.ds-facts` |
@@ -64,6 +65,14 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 | 空狀態 | 沒有資料 | `.ds-empty` |
 
 分頁與切換鈕不可混用：內容不同用分頁，內容相同只換呈現方式用切換鈕。分頁超過八個時先檢查能否合併，窄螢幕橫向捲動。右側內容區需要處理多種任務或設定時，優先使用分頁，避免一頁長捲動。
+
+### 下拉選單
+
+- 一律使用原生 `<select>`，箭頭、選項清單、勾選與焦點樣式由共用元件提供，產品不另畫箭頭。
+- 桌面版 Chrome、Edge 135 以上與 Safari 27 以上顯示共用選項清單。Firefox 與觸控裝置使用系統選單，箭頭維持一致。
+- 深色主題設定 `--ds-chevron: var(--ds-chevron-light)`，並覆寫文字、底色與主色變數。
+- 選項寬度不再撐開控制項，請由版面給定寬度，避免選取後跳動。
+- 需要搜尋、多選或遠端載入選項時，使用產品自己的元件，外觀比照本節。
 
 ### 看板
 
