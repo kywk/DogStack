@@ -1,0 +1,30 @@
+{
+  "whippet": {
+    "accent": "#3654ad",
+    "ui": "apps/web/src/dogstack.css"
+  },
+  "airedale": {
+    "accent": "#147566",
+    "ui": "packages/ui/src/dogstack.css"
+  },
+  "husky": {
+    "accent": "#326894",
+    "ui": "web/src/dogstack.css"
+  },
+  "corgi": {
+    "accent": "#176b83",
+    "ui": "ui/admin/src/styles/dogstack.css"
+  },
+  "bloodhound": {
+    "accent": "#a65718",
+    "ui": "web/dogstack.css"
+  },
+  "charlotte": {
+    "accent": "#6950ad",
+    "ui": "web/src/dogstack.css"
+  },
+  "pointer": {
+    "accent": "#a84246",
+    "ui": "apps/web/src/dogstack.css"
+  }
+}

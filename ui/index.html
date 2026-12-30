@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DogStack 共用元件</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --color-brand-primary: #326894; --color-brand-hover: #245278; --color-brand-subtle: #edf3f8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fa; color: #1c293b; font: 14px/1.6 Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
+main { max-width: 1280px; margin: 0 auto; padding: 24px; }
+.demo { margin-top: 40px; }
+.demo > h2 { margin: 0 0 12px; font-size: 18px; }
+input, select, .btn { padding: 0 12px; border: 1px solid #b9c4d0; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+.btn { min-height: 36px; font-weight: 600; cursor: pointer; }
+.btn.primary { border-color: var(--ds-accent); background: var(--ds-accent); color: #fff; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<link rel="stylesheet" href="dogstack.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="columns" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="move" viewBox="0 0 24 24"><path d="M4 8h15l-3-3M20 16H5l3 3"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19zM12 10v4M12 17h.01"/></symbol>
+</svg>
+<main>
+  <header class="ds-head">
+    <h1 class="ds-title">DogStack 共用元件</h1>
+    <div class="ds-actions"><label>主色 <select id="brand"></select></label></div>
+    <p class="ds-lead">結構與尺寸全線相同，主色由各專案覆寫。</p>
+  </header>
+
+  <nav class="ds-tabs" aria-label="分頁範例">
+    <a class="ds-tab" href="#board" aria-current="page"><svg aria-hidden="true"><use href="#columns"/></svg>看板</a>
+    <a class="ds-tab" href="#board"><svg aria-hidden="true"><use href="#history"/></svg>執行紀錄 <span class="ds-tab-count">12</span></a>
+    <a class="ds-tab" href="#board"><svg aria-hidden="true"><use href="#settings"/></svg>設定</a>
+  </nav>
+
+  <div class="ds-toolbar" id="board">
+    <div class="ds-switch" role="group" aria-label="檢視方式">
+      <button class="ds-option" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#list"/></svg>清單</button>
+      <button class="ds-option" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="#columns"/></svg>看板</button>
+    </div>
+    <div class="ds-toolbar-end">
+      <input type="search" aria-label="搜尋" placeholder="搜尋">
+      <select aria-label="來源"><option>所有來源</option></select>
+      <label class="ds-check"><input type="checkbox">只看未讀</label>
+      <button class="btn primary" type="button">新增工作</button>
+    </div>
+  </div>
+  <div class="ds-board" id="lanes"></div>
+
+  <section class="demo">
+    <h2>詳情與狀態</h2>
+    <div class="ds-detail">
+      <section class="ds-panel">
+        <header class="ds-panel-head"><h3>處理紀錄</h3><button class="btn" type="button">新增留言</button></header>
+        <p class="ds-empty">尚無紀錄</p>
+      </section>
+      <aside class="ds-panel" aria-label="工作資訊">
+        <dl class="ds-facts">
+          <dt>狀態</dt><dd><span class="ds-status" data-tone="warning"><svg aria-hidden="true"><use href="#clock"/></svg>待驗收</span></dd>
+          <dt>負責人</dt><dd>示範人員</dd>
+          <dt>更新</dt><dd>2026/12/31 09:30</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</main>
+<script type="module">
+const brands = {
+  Husky: ['#326894', '#245278', '#edf3f8'], Airedale: ['#147566', '#0e5c50', '#eaf4f1'],
+  Whippet: ['#3654ad', '#29438f', '#eff1f8'], Corgi: ['#176b83', '#10546a', '#ecf3f5'],
+  Bloodhound: ['#a65718', '#88430f', '#fcf1e6'], Charlotte: ['#6950ad', '#543b94', '#f3f1f8'],
+  Pointer: ['#a84246', '#8d3339', '#f8f0f0'],
+}
+const brand = document.querySelector('#brand')
+brand.replaceChildren(...Object.keys(brands).map(name => new Option(name)))
+brand.addEventListener('change', () => ['primary', 'hover', 'subtle'].forEach((key, i) =>
+  document.documentElement.style.setProperty(`--color-brand-${key}`, brands[brand.value][i])))
+
+const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`
+const lanes = [
+  ['待處理', '', [['DEMO-21', '登入逾時後沒有保留原頁面', '內建來源', 'info', 'clock', '已受理'], ['DEMO-24', '匯出報表時欄位順序錯誤', 'demo/export-order', 'danger', 'alert', '逾期']]],
+  ['處理中', 'blue', [['DEMO-18', '搜尋結果重複顯示同一筆資料', 'demo/search-dedupe', 'accent', 'clock', '分析中']]],
+  ['等待回覆', 'amber', []],
+  ['已完成', 'green', [['DEMO-09', '通知信缺少案件連結', 'demo/mail-link', 'success', 'check', '已結案']]],
+]
+document.querySelector('#lanes').innerHTML = lanes.map(([name, ink, cards]) => `
+  <section class="ds-lane" data-ink="${ink}" aria-label="${name}">
+    <header class="ds-lane-head"><div class="ds-lane-title"><h2>${name}</h2><span class="ds-lane-count">${cards.length}</span></div></header>
+    ${cards.length ? `<ul class="ds-cards">${cards.map(([key, title, note, tone, mark, status]) => `
+      <li class="ds-card">
+        <div class="ds-card-top"><span class="ds-card-key">${key}</span><div class="ds-card-actions">
+          <button class="ds-icon-button" type="button" aria-label="移動 ${key}">${icon('move')}</button>
+          <button class="ds-icon-button" type="button" aria-label="開啟 ${key} 詳情">${icon('more')}</button></div></div>
+        <button class="ds-card-title" type="button">${title}</button>
+        <p class="ds-card-note"><span>${note}</span></p>
+        <footer class="ds-card-meta"><div class="ds-card-status"><span class="ds-status" data-tone="${tone}">${icon(mark)}${status}</span></div><span>示範人員</span><time>12/31 09:30</time></footer>
+      </li>`).join('')}</ul>` : '<p class="ds-empty">沒有工作</p>'}
+  </section>`).join('')
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+---
+design-version: 1.0.0
+applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
+---
+
+# DogStack 共用設計規範
+
+全線產品要看得出是同一系列，也要保留各自的主色與工作方式。功能相近的畫面使用相同元件，功能落差大的畫面以產品自己的元件為主。
+
+## 三層規則
+
+| 層級 | 內容 | 產品能否改 |
+|---|---|---|
+| 嚴格共用 | 頁面骨架、頁首、分頁、工具列、看板、詳情版面、字級、間距、控制項高度、圓角 | 不可覆寫。需要改變時回本 repo 修改並同步 |
+| 可覆寫 | 主色與其他 `--ds-*` 顏色變數、深色主題 | 在產品樣式的 `:root` 重設變數，不另寫元件規則 |
+| 各自負責 | 產品專屬元件：對話、程式碼、流程編輯器、關聯圖、資料表、既有元件庫的表單與按鈕 | 由產品決定，沿用共用的字級、間距與圓角 |
+
+判斷順序：先找共用元件；使用者的工作相同才套用；版面或操作差異大就保留產品元件，並在該產品的 `DESIGN.md` 寫一行理由。不要為了外觀一致而改變操作流程。
+
+## 主色
+
+主色屬於產品識別，不納入嚴格規則。產品提供 `--color-brand-primary`、`--color-brand-hover`、`--color-brand-subtle`，共用元件自動取用。深色主題或特殊畫面可直接覆寫：
+
+```css
+:root.dark { --ds-accent: #cbbaff; --ds-surface: #192b3b; --ds-lane: #132333; }
+```
+
+主色只用在主要動作、目前位置與連結。一個畫面最多一顆主色實心按鈕。狀態色只表達狀態。
+
+## 文字
+
+- 字型依序為 Inter、Noto Sans TC、PingFang TC、Microsoft JhengHei、系統字型。數字、代號與雜湊使用等寬字型，數值欄位用等寬數字。
+- 頁標題 24px、區塊標題 18px、項目 15px、內文 14px、次要 13px、註記 12px，不再使用更小的字。
+- 字重三級：內文 400，控制項與標籤 600，標題 700。
+- 內文行高 1.5～1.7，中文字距為 0。中文不用斜體，標籤不用全大寫加寬字距。
+- 按鈕、標籤與標題不加句號。完整句子保留句號。
+- `<html lang>` 使用 `zh-Hant` 系列，標題平衡換行，標點依嚴格規則換行。
+
+## 版面
+
+- 間距以 4px 為單位。群組內的距離小於群組之間的距離。
+- 頁面由上而下是頁首、分頁、工具列、內容。沒有需要的層級直接省略。
+- 控制項高 36px，觸控裝置 44px。同一列的控制項等高。
+- 面板只有一層白底。面板內用分隔線區分，不再放一層有外框的卡片。
+- 控制項圓角 8px，面板 12px。膠囊形只用於頭像與開關。
+- 邊框是低對比細線。內容區不使用漸層、光暈與有色陰影，浮層可用中性陰影。
+- 不用左側色條表示重點或目前位置。側欄目前位置使用半透明白底。
+- 圖示使用產品既有的線性圖示組，16px 為主，不以符號字元或 emoji 充當圖示。
+
+## 元件與標記
+
+類別名稱即契約，React、Vue 與原生 JS 都輸出相同結構。實際外觀見 [ui/index.html](ui/index.html)。
+
+| 元件 | 用途 | 結構 |
+|---|---|---|
+| 頁首 | 頁面名稱與頁面層級動作 | `.ds-head > h1.ds-title + .ds-actions`，說明用 `.ds-lead` |
+| 分頁 | 同一對象的不同任務或設定 | `.ds-tabs > .ds-tab`，圖示在前。換網址用 `<nav>`、`<a>` 與 `aria-current="page"`；原地切換用 `role="tablist"`、`role="tab"` 與 `aria-selected` |
+| 切換鈕 | 同一份資料換檢視方式 | `.ds-switch > button.ds-option[aria-pressed]` |
+| 工具列 | 左側範圍，右側搜尋、篩選、主要動作 | `.ds-toolbar > … + .ds-toolbar-end` |
+| 面板 | 一組內容 | `.ds-panel > .ds-panel-head` |
+| 詳情 | 主內容加右側資訊 | `.ds-detail > main + aside`，屬性用 `dl.ds-facts` |
+| 狀態 | 狀態文字，搭配圖示或明確文字 | `.ds-status[data-tone="info｜success｜warning｜danger｜accent"]` |
+| 看板 | 依階段排列工作 | 見下方 |
+| 空狀態 | 沒有資料 | `.ds-empty` |
+
+分頁與切換鈕不可混用：內容不同用分頁，內容相同只換呈現方式用切換鈕。分頁超過八個時先檢查能否合併，窄螢幕橫向捲動。右側內容區需要處理多種任務或設定時，優先使用分頁，避免一頁長捲動。
+
+### 看板
+
+Husky 的工單看板與 Airedale 的案件看板使用同一組元件：
+
+```html
+<div class="ds-board">
+  <section class="ds-lane" data-ink="blue">
+    <header class="ds-lane-head">
+      <div class="ds-lane-title"><h2>處理中</h2><span class="ds-lane-count">3</span></div>
+    </header>
+    <ul class="ds-cards">
+      <li class="ds-card" draggable="true">
+        <div class="ds-card-top">
+          <span class="ds-card-key">DEMO-12</span>
+          <div class="ds-card-actions"><button class="ds-icon-button" aria-label="開啟 DEMO-12 詳情">…</button></div>
+        </div>
+        <button class="ds-card-title">匯出報表時欄位順序錯誤</button>
+        <p class="ds-card-note"><span>來源或分支</span></p>
+        <footer class="ds-card-meta"><div class="ds-card-status">…</div><span>負責人</span><time>12/31</time></footer>
+      </li>
+    </ul>
+  </section>
+</div>
+```
+
+- 欄是淺灰底、無外框，卡片是白底細框。欄首為色點、名稱與右側數量。
+- 卡片順序固定為代號、標題、補充、狀態與時間。產品可以省略項目，不改變順序。
+- 拖曳到可放置的欄時，在該欄加上 `data-drop`。拖曳一定要有按鈕或選單替代操作。
+- 752px 以下改為單欄。
+
+## 無障礙
+
+- 文字對比至少 4.5:1，鍵盤焦點清楚可見。
+- 原地切換的分頁支援左右方向鍵、Home 與 End。
+- 狀態不只靠顏色。圖示按鈕要有名稱。
+- 使用者要求減少動態時停用轉場。
+
+## 各產品必須做到
+
+1. `DESIGN.md` 開頭與 `AGENTS.md` 寫明：介面工作先讀本 repo 的 `DESIGN.md`，衝突時嚴格共用層以本 repo 為準。
+2. 副本位置登記在 [projects.json](projects.json)，內容與 [ui/dogstack.css](ui/dogstack.css) 完全相同，並在產品樣式之後載入。
+3. 保留的差異逐項寫在產品的 `DESIGN.md`。
