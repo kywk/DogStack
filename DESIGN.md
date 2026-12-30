@@ -1,5 +1,5 @@
 ---
-design-version: 1.1.1
+design-version: 1.2.0
 applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 ---
 
@@ -22,7 +22,7 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 主色屬於產品識別，不納入嚴格規則。產品提供 `--color-brand-primary`、`--color-brand-hover`、`--color-brand-subtle`，共用元件自動取用。深色主題或特殊畫面可直接覆寫：
 
 ```css
-:root.dark { --ds-accent: #cbbaff; --ds-surface: #192b3b; --ds-lane: #132333; }
+:root.dark { --ds-accent: #cbbaff; --ds-surface: #192b3b; --ds-lane: #132333; --ds-neutral-soft: #25394b; }
 ```
 
 主色只用在主要動作、目前位置與連結。一個畫面最多一顆主色實心按鈕。狀態色只表達狀態。
@@ -59,18 +59,21 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 | 下拉選單 | 從固定選項擇一 | 原生 `<select>`，不需加類別。隱形疊放等特殊用途加 `.ds-native` 排除 |
 | 工具列 | 左側範圍，右側搜尋、篩選、主要動作 | `.ds-toolbar > … + .ds-toolbar-end` |
 | 面板 | 一組內容 | `.ds-panel > .ds-panel-head` |
+| 並排面板 | 多個面板並排 | `.ds-grid > .ds-panel`，欄數由產品設定 |
 | 詳情 | 主內容加右側資訊 | `.ds-detail > main + aside`，屬性用 `dl.ds-facts` |
 | 狀態 | 狀態文字，搭配圖示或明確文字 | `.ds-status[data-tone="info｜success｜warning｜danger｜accent"]` |
 | 看板 | 依階段排列工作 | 見下方 |
 | 空狀態 | 沒有資料 | `.ds-empty` |
 
-分頁與切換鈕不可混用：內容不同用分頁，內容相同只換呈現方式用切換鈕。分頁超過八個時先檢查能否合併，窄螢幕橫向捲動。右側內容區需要處理多種任務或設定時，優先使用分頁，避免一頁長捲動。
+分頁與切換鈕不可混用：內容不同用分頁，內容相同只換呈現方式用切換鈕。分頁超過八個時先檢查能否合併，窄螢幕橫向捲動。右側內容區需要處理多種任務或設定時，優先使用分頁，避免一頁長捲動。分頁最多兩層，第二層加 `data-level="2"`，以淺色底區分。
+
+提醒、錯誤與高風險資訊放在分頁上方，不可只藏在某個分頁內。
 
 ### 下拉選單
 
 - 一律使用原生 `<select>`，箭頭、選項清單、勾選與焦點樣式由共用元件提供，產品不另畫箭頭。
 - 桌面版 Chrome、Edge 135 以上與 Safari 27 以上顯示共用選項清單。Firefox 與觸控裝置使用系統選單，箭頭維持一致。
-- 深色主題設定 `--ds-chevron: var(--ds-chevron-light)`，並覆寫文字、底色與主色變數。
+- 箭頭由 CSS 繪製，顏色跟隨文字，深色主題只需覆寫文字、底色與主色變數。產品不使用內嵌圖片當箭頭，正式站的內容安全政策可能會擋下。
 - 選項寬度不再撐開控制項，請由版面給定寬度，避免選取後跳動。
 - 需要搜尋、多選或遠端載入選項時，使用產品自己的元件，外觀比照本節。
 

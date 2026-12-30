@@ -44,6 +44,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
     <a class="ds-tab" href="#board"><svg aria-hidden="true"><use href="#settings"/></svg>設定</a>
   </nav>
 
+  <nav class="ds-tabs" data-level="2" aria-label="第二層分頁範例">
+    <a class="ds-tab" href="#board" aria-current="page">主要發佈線</a>
+    <a class="ds-tab" href="#board">緊急修正線</a>
+  </nav>
+
   <div class="ds-toolbar" id="board">
     <div class="ds-switch" role="group" aria-label="檢視方式">
       <button class="ds-option" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#list"/></svg>清單</button>
@@ -68,6 +73,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
       <aside class="ds-panel" aria-label="工作資訊">
         <dl class="ds-facts">
           <dt>狀態</dt><dd><span class="ds-status" data-tone="warning"><svg aria-hidden="true"><use href="#clock"/></svg>待驗收</span></dd>
+          <dt>來源</dt><dd><span class="ds-status">內建</span></dd>
           <dt>負責人</dt><dd>示範人員</dd>
           <dt>更新</dt><dd>2026/12/31 09:30</dd>
         </dl>
