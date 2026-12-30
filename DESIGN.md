@@ -1,5 +1,5 @@
 ---
-design-version: 1.1.0
+design-version: 1.1.1
 applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 ---
 

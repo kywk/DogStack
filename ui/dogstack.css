@@ -1,13 +1,13 @@
 /*
- * DogStack 1.1.0 — 跨專案共用元件庫
+ * DogStack 1.1.1 — 跨專案共用元件庫
  * 本檔由 DogStack repo 同步，請勿在各專案手改。改動流程見該 repo 的 AGENTS.md。
  *
  * 嚴格共用：--ds-* 尺寸變數、版面與元件結構。各專案不得覆寫。
  * 可覆寫：下方「顏色」變數。主色預設取各專案的 --color-brand-*。
  * 單位一律 px，因為各專案的根字級不同。
  */
-:root {
-  /* 顏色：各專案可覆寫 */
+/* 顏色：各專案可在 :root 覆寫。:where 讓覆寫不受載入順序影響。 */
+:where(:root) {
   --ds-accent: var(--color-brand-primary, #44566c);
   --ds-accent-strong: var(--color-brand-hover, #2f3e50);
   --ds-accent-soft: var(--color-brand-subtle, #eef1f5);
@@ -32,8 +32,10 @@
   --ds-warning-soft: #fff0d6;
   --ds-danger: #922c42;
   --ds-danger-soft: #fce7ec;
+}
 
-  /* 尺寸：嚴格共用 */
+/* 尺寸：嚴格共用 */
+:root {
   --ds-font: Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --ds-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --ds-text-page: 24px;
@@ -75,8 +77,8 @@
 .ds-tabs .ds-tabs-end { margin-left: auto; }
 
 /* ---------- 切換鈕：同一份資料換檢視，例如清單與看板 ---------- */
-.ds-switch { display: inline-flex; flex: none; gap: 2px; margin: 0; padding: 2px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-control); background: var(--ds-ground); }
-.ds-switch .ds-option { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 30px; margin: 0; padding: 0 10px; border: 0; border-radius: 5px; background: none; box-shadow: none; color: var(--ds-muted); font: 600 var(--ds-text-small)/1.4 var(--ds-font); white-space: nowrap; cursor: pointer; }
+.ds-switch { display: inline-flex; flex: none; max-width: 100%; overflow-x: auto; scrollbar-width: none; gap: 2px; margin: 0; padding: 2px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-control); background: var(--ds-ground); }
+.ds-switch .ds-option { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 30px; margin: 0; padding: 0 10px; border: 0; border-radius: 5px; background: none; box-shadow: none; color: var(--ds-muted); font: 600 var(--ds-text-small)/1.4 var(--ds-font); white-space: nowrap; cursor: pointer; }
 .ds-switch .ds-option svg { flex: none; width: var(--ds-icon); height: var(--ds-icon); }
 .ds-switch .ds-option:hover:not(:disabled) { border: 0; background: none; color: var(--ds-text); }
 .ds-switch .ds-option:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) { background: var(--ds-surface); box-shadow: 0 0 0 1px var(--ds-line); color: var(--ds-text); }
