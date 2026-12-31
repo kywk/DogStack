@@ -1,5 +1,5 @@
 ---
-design-version: 1.4.0
+design-version: 1.5.0
 applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 ---
 
@@ -40,12 +40,28 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 - 顏色一律寫成 `light-dark(淺色, 深色)`，不另寫一份深色樣式，也不用 `.dark` 類別判斷。底色、文字與邊框的深色值引用 `--ds-dark-*`，全線相同。
 - 由深到淺依序是頁面底、看板欄、面板、移入狀態。層次靠明度與細線，不靠陰影。
 - 側欄保留品牌深色並壓低明度，右側加一條 `--ds-line`，不可比面板亮。
-- 切換器有「系統、淺色、深色」三個選項，用 `.ds-pref` 加 `.ds-switch`，放在「更多功能」或帳號選單內。登入頁放在右上角。介面上不另設常駐按鈕。
+- 切換器有「系統、淺色、深色」三個選項，位置見「主題與語言選單」。
 - `<head>` 依序放 `<meta name="color-scheme" content="light dark">` 與 [theme.js](ui/theme.js)，避免載入時閃白。程式讀寫主題一律透過 `window.dogstackTheme` 與 `dogstack:theme` 事件，產品不另存一份。
 - 圖表、關聯圖與程式碼區同步換色。以程式繪製的內容在 `dogstack:theme` 事件重畫。
 - 登入插畫區用 `.ds-art`。插畫融入底色，不加白框。深色主題的 `--ds-art-ground` 用中明度的品牌灰，讓插畫線條看得清楚。
 - 使用者上傳的圖片、測試截圖與外部報告維持原色。官網維持淺色，內嵌展示以 `?theme=light` 固定。
 - 列印一律使用淺色。
+
+## 主題與語言選單
+
+主題與語言一律收在同一個選單，相鄰兩列，主題在上、語言在下。頂列、側欄與頁面其他位置不另設主題或語言控制項。
+
+- 登入後放在側欄底部「更多功能」或帳號選單，每列用 `.ds-pref` 加 `.ds-switch`。語言選項為「繁體中文、English」。
+- 登入頁在右上角放一顆 `.ds-prefs-button`，文字為「顯示設定」，以 `popovertarget` 開啟 `.ds-prefs[popover]`，內容與登入後相同。
+- 切換後選單保持開啟，立即套用，不重新載入、不遺失未送出的輸入。
+
+```html
+<button class="ds-prefs-button" type="button" popovertarget="prefs"><svg aria-hidden="true">…</svg>顯示設定</button>
+<div class="ds-prefs" id="prefs" popover>
+  <div class="ds-pref"><span id="pref-theme">主題</span><div class="ds-switch" role="group" aria-labelledby="pref-theme">…</div></div>
+  <div class="ds-pref"><span id="pref-lang">語言</span><div class="ds-switch" role="group" aria-labelledby="pref-lang">…</div></div>
+</div>
+```
 
 ## 文字
 
@@ -77,7 +93,7 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 | 分頁 | 同一對象的不同任務或設定 | `.ds-tabs > .ds-tab`，圖示在前。換網址用 `<nav>`、`<a>` 與 `aria-current="page"`；原地切換用 `role="tablist"`、`role="tab"` 與 `aria-selected` |
 | 切換鈕 | 同一份資料換檢視方式 | `.ds-switch > button.ds-option[aria-pressed]` |
 | 下拉選單 | 從固定選項擇一 | 原生 `<select>`，不需加類別。隱形疊放等特殊用途加 `.ds-native` 排除 |
-| 偏好列 | 選單內的主題、語言 | `.ds-pref > span + .ds-switch` |
+| 偏好列 | 同一選單內的主題與語言 | `.ds-pref > span + .ds-switch`，登入頁用 `.ds-prefs-button` 開啟 `.ds-prefs[popover]` |
 | 工具列 | 左側範圍，右側搜尋、篩選、主要動作 | `.ds-toolbar > … + .ds-toolbar-end` |
 | 面板 | 一組內容 | `.ds-panel > .ds-panel-head` |
 | 分組 | 同一頁內多組設定或內容 | `.ds-group`，標題用面板標題或 `.ds-group-title` |

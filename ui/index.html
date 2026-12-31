@@ -11,7 +11,7 @@
 :root { --color-brand-primary: light-dark(#326894, #86b9e3); --color-brand-hover: light-dark(#245278, #abd0ee); --color-brand-subtle: light-dark(#edf3f8, color-mix(in srgb, #86b9e3 16%, #1a2128)); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ds-ground); color: var(--ds-text); font: 14px/1.6 Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
-main { max-width: 1280px; margin: 0 auto; padding: 24px; }
+main { max-width: 1280px; margin: 0 auto; padding: 64px 24px 24px; }
 .demo { margin-top: 40px; }
 .demo > h2 { margin: 0 0 12px; font-size: 18px; }
 input, select, .btn { padding: 0 12px; min-height: 36px; border: 1px solid light-dark(#b9c4d0, var(--ds-dark-field)); border-radius: 8px; background-color: var(--ds-surface); color: inherit; font: inherit; }
@@ -33,10 +33,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19zM12 10v4M12 17h.01"/></symbol>
 </svg>
+<button class="ds-prefs-button" type="button" popovertarget="prefs"><svg aria-hidden="true"><use href="#settings"/></svg>顯示設定</button>
+<div class="ds-prefs" id="prefs" popover>
+  <div class="ds-pref"><span id="theme-label">主題</span><div class="ds-switch" role="group" aria-labelledby="theme-label" id="theme"><button class="ds-option" type="button" value="system">系統</button><button class="ds-option" type="button" value="light">淺色</button><button class="ds-option" type="button" value="dark">深色</button></div></div>
+  <div class="ds-pref"><span id="lang-label">語言</span><div class="ds-switch" role="group" aria-labelledby="lang-label"><button class="ds-option" type="button" aria-pressed="true">繁體中文</button><button class="ds-option" type="button" aria-pressed="false">English</button></div></div>
+</div>
 <main>
   <header class="ds-head">
     <h1 class="ds-title">DogStack 共用元件</h1>
-    <div class="ds-actions"><label>主色 <select id="brand"></select></label><div class="ds-pref"><span id="theme-label">主題</span><div class="ds-switch" role="group" aria-labelledby="theme-label" id="theme"><button class="ds-option" type="button" value="system">系統</button><button class="ds-option" type="button" value="light">淺色</button><button class="ds-option" type="button" value="dark">深色</button></div></div></div>
+    <div class="ds-actions"><label>主色 <select id="brand"></select></label></div>
     <p class="ds-lead">結構與尺寸全線相同，主色由各專案覆寫。</p>
   </header>
 

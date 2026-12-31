@@ -1,5 +1,5 @@
 /*
- * DogStack 1.4.0 — 跨專案共用元件庫
+ * DogStack 1.5.0 — 跨專案共用元件庫
  * 本檔由 DogStack repo 同步，請勿在各專案手改。改動流程見該 repo 的 AGENTS.md。
  *
  * 嚴格共用：--ds-* 尺寸變數、版面與元件結構。各專案不得覆寫。
@@ -105,6 +105,14 @@
 
 /* ---------- 偏好列：選單內的主題與語言，標籤在左，切換鈕在右 ---------- */
 .ds-pref { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin: 0; padding: 6px 10px; color: var(--ds-muted); font: 400 var(--ds-text-small)/1.4 var(--ds-font); }
+
+/* 登入頁沒有側欄，右上角用一顆按鈕開啟同一組偏好 */
+.ds-prefs-button { position: absolute; top: 16px; right: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; min-height: var(--ds-control); margin: 0; padding: 0 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-control); background: var(--ds-surface); box-shadow: none; color: var(--ds-text); font: 600 var(--ds-text-small)/1.4 var(--ds-font); cursor: pointer; }
+.ds-prefs-button svg { flex: none; width: var(--ds-icon); height: var(--ds-icon); }
+.ds-prefs-button:hover:not(:disabled) { background: var(--ds-hover); }
+.ds-prefs-button:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+.ds-prefs { width: min(300px, 100vw - 32px); margin: 0; padding: 6px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-panel); background: var(--ds-surface); box-shadow: 0 8px 24px light-dark(#0f1f3326, #0009); color: var(--ds-text); }
+.ds-prefs[popover] { position: absolute; inset: 58px 16px auto auto; }
 
 /* ---------- 登入插畫：白底插畫融入底色，深色主題不留白框 ---------- */
 .ds-art { background: var(--ds-art-ground, var(--ds-accent-soft)); color: #1c293b; }
@@ -220,6 +228,8 @@
   .ds-board .ds-card:is(:hover, :focus-within) .ds-card-actions .ds-icon-button:disabled { opacity: .5; }
 }
 @media (pointer: coarse) {
+  .ds-prefs-button { min-height: var(--ds-control-touch); }
+  .ds-prefs[popover] { top: 66px; }
   .ds-icon-button { min-width: var(--ds-control-touch); min-height: var(--ds-control-touch); }
   .ds-tabs .ds-tab, .ds-switch .ds-option { min-height: var(--ds-control-touch); }
   .ds-toolbar :is(input:not([type="checkbox"], [type="radio"]), select, button:not(.ds-option)), .ds-toolbar .ds-check { min-height: var(--ds-control-touch); height: auto; }
