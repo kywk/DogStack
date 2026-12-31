@@ -1,5 +1,5 @@
 ---
-design-version: 1.6.0
+design-version: 1.7.0
 applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 ---
 
@@ -64,6 +64,37 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
   <div class="ds-pref"><span id="pref-lang">語言</span><div class="ds-switch" role="group" aria-labelledby="pref-lang">…</div></div>
 </div>
 ```
+
+## 中英文介面
+
+每個產品都提供繁體中文與英文，預設繁體中文。
+
+- 語言狀態只透過 `window.dogstackLocale` 與 `dogstack:locale` 事件，由 [theme.js](ui/theme.js) 在畫面出現前設好 `<html lang>`。產品不另存一份。
+- 介面文字全部放進兩份對照表，鍵相同，缺一個鍵就讓建置或測試失敗。含按鈕、欄位、提示、錯誤、空狀態、對話框、`aria-label`、`title`、分頁標題與通知。
+- 使用者輸入、工單標題、留言、AI 產出、日誌、程式碼、代號與外部資料維持原文。
+- 後端回傳的錯誤以錯誤代碼對應譯文。沒有代碼的訊息照原文顯示，不用字串比對猜測。
+- 句子整句翻譯，數字用參數代入，不拼接片段。英文注意單複數。
+- 日期、時間與數字用 `Intl` 依介面語言格式化，時區不變。
+- 英文用句首大寫（Sentence case），按鈕用動詞開頭，不加句點、驚嘆號與客套話。
+- 英文較長，導覽、按鈕與狀態標籤不得截斷成看不懂的字。欄位標題可換行，不縮小字級。
+
+全線同義的詞用同一個譯法：
+
+| 中文 | English | 中文 | English |
+|---|---|---|---|
+| 更多功能 | More | 顯示設定 | Display |
+| 主題 | Theme | 系統／淺色／深色 | System／Light／Dark |
+| 語言 | Language | 登入／登出 | Sign in／Sign out |
+| 工作區 | Workspace | 總覽 | Overview |
+| 看板／清單 | Board／List | 設定 | Settings |
+| 搜尋／篩選 | Search／Filter | 清除條件 | Clear filters |
+| 新增／編輯／刪除 | Add／Edit／Delete | 儲存／取消 | Save／Cancel |
+| 重新整理 | Refresh | 重試 | Retry |
+| 返回 | Back | 匯出 | Export |
+| 待處理／處理中／已完成 | To do／In progress／Done | 等待回覆 | Waiting |
+| 成員／角色 | Members／Role | 操作紀錄 | Activity log |
+| 稽核紀錄 | Audit log | 執行紀錄 | Runs |
+| 憑證 | Credentials | 通知 | Notifications |
 
 ## 文字
 

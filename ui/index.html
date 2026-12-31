@@ -36,7 +36,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 <button class="ds-prefs-button" type="button" popovertarget="prefs"><svg aria-hidden="true"><use href="#settings"/></svg>顯示設定</button>
 <div class="ds-prefs" id="prefs" popover>
   <div class="ds-pref"><span id="theme-label">主題</span><div class="ds-switch" role="group" aria-labelledby="theme-label" id="theme"><button class="ds-option" type="button" value="system">系統</button><button class="ds-option" type="button" value="light">淺色</button><button class="ds-option" type="button" value="dark">深色</button></div></div>
-  <div class="ds-pref"><span id="lang-label">語言</span><div class="ds-switch" role="group" aria-labelledby="lang-label"><button class="ds-option" type="button" aria-pressed="true">繁體中文</button><button class="ds-option" type="button" aria-pressed="false">English</button></div></div>
+  <div class="ds-pref"><span id="lang-label">語言</span><div class="ds-switch" role="group" aria-labelledby="lang-label" id="lang"><button class="ds-option" type="button" value="zh-TW">繁體中文</button><button class="ds-option" type="button" value="en">English</button></div></div>
 </div>
 <main>
   <header class="ds-head">
@@ -102,6 +102,11 @@ const mark = () => options.forEach(button => button.setAttribute('aria-pressed',
 options.forEach(button => button.addEventListener('click', () => dogstackTheme.set(button.value)))
 addEventListener('dogstack:theme', mark)
 mark()
+const languages = [...document.querySelectorAll('#lang button')]
+const markLanguage = () => languages.forEach(button => button.setAttribute('aria-pressed', button.value === dogstackLocale.value))
+languages.forEach(button => button.addEventListener('click', () => dogstackLocale.set(button.value)))
+addEventListener('dogstack:locale', markLanguage)
+markLanguage()
 
 const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`
 const lanes = [
