@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<script src="theme.js"></script>
+<script src="theme.js" data-locales="zh-TW en"></script>
 <title>DogStack 共用元件</title>
 <link rel="icon" href="data:,">
 <style>
+.login .ds-art { --ds-art-ground: #edf3f8; }
 :root { --color-brand-primary: light-dark(#326894, #86b9e3); --color-brand-hover: light-dark(#245278, #abd0ee); --color-brand-subtle: light-dark(#edf3f8, color-mix(in srgb, #86b9e3 16%, #1a2128)); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ds-ground); color: var(--ds-text); font: 14px/1.6 Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
@@ -17,6 +18,12 @@ main { max-width: 1280px; margin: 0 auto; padding: 64px 24px 24px; }
 input, select, .btn { padding: 0 12px; min-height: 36px; border: 1px solid light-dark(#b9c4d0, var(--ds-dark-field)); border-radius: 8px; background-color: var(--ds-surface); color: inherit; font: inherit; }
 .btn { min-height: 36px; font-weight: 600; cursor: pointer; }
 .btn.primary { border-color: var(--ds-accent); background: var(--ds-accent); color: var(--ds-on-accent); }
+.login { display: grid; grid-template-columns: 55fr 45fr; min-height: 320px; border: 1px solid var(--ds-line); border-radius: 12px; overflow: hidden; }
+.login > * { display: grid; align-content: center; justify-items: center; gap: 8px; padding: 32px; }
+.login .ds-art svg { width: min(100%, 320px); }
+.login-form { background: var(--ds-surface); }
+.login-form > * { width: min(100%, 280px); margin: 0; }
+@media (max-width: 760px) { .login { grid-template-columns: 1fr; } }
 svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 <link rel="stylesheet" href="dogstack.css">
@@ -80,6 +87,17 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
           <dt>更新</dt><dd>2026/12/31 09:30</dd>
         </dl>
       </aside>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2>登入頁</h2>
+    <div class="login">
+      <div class="ds-art">
+        <svg viewBox="0 0 320 180" role="img" aria-label="HERO 圖示意" style="fill:#fff;stroke:#0f2a55;stroke-width:4"><rect x="120" y="24" width="170" height="104" rx="10"/><path d="M120 48h170M146 72h56M146 92h84" fill="none"/><circle cx="66" cy="86" r="36"/><path d="M66 122v30h170" fill="none"/></svg>
+        <strong>產品名稱</strong><span>一句話說明用途</span>
+      </div>
+      <div class="login-form"><h3>登入</h3><input aria-label="帳號" placeholder="帳號"><button class="btn primary" type="button">登入</button></div>
     </div>
   </section>
 </main>

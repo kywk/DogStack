@@ -1,0 +1,8 @@
+{
+  "signIn": "Sign in",
+  "greeting": "Welcome back, {name}",
+  "open": {
+    "one": "{count} open case",
+    "other": "{count, number} open cases"
+  }
+}

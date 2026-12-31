@@ -1,0 +1,3 @@
+{
+  "log_source_timeout": "No reply from {source} within {seconds} seconds"
+}
