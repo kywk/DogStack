@@ -1,5 +1,5 @@
 ---
-design-version: 1.3.0
+design-version: 1.4.0
 applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 ---
 
@@ -11,21 +11,41 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 
 | 層級 | 內容 | 產品能否改 |
 |---|---|---|
-| 嚴格共用 | 頁面骨架、頁首、分頁、工具列、看板、詳情版面、字級、間距、控制項高度、圓角 | 不可覆寫。需要改變時回本 repo 修改並同步 |
-| 可覆寫 | 主色與其他 `--ds-*` 顏色變數、深色主題 | 在產品樣式的 `:root` 重設變數，不另寫元件規則 |
+| 嚴格共用 | 頁面骨架、頁首、分頁、工具列、看板、詳情版面、字級、間距、控制項高度、圓角、`--ds-dark-*` 深色底盤、主題切換方式 | 不可覆寫。需要改變時回本 repo 修改並同步 |
+| 可覆寫 | 主色與其他 `--ds-*` 顏色變數 | 在產品樣式的 `:root` 重設變數，不另寫元件規則 |
 | 各自負責 | 產品專屬元件：對話、程式碼、流程編輯器、關聯圖、資料表、既有元件庫的表單與按鈕 | 由產品決定，沿用共用的字級、間距與圓角 |
 
 判斷順序：先找共用元件；使用者的工作相同才套用；版面或操作差異大就保留產品元件，並在該產品的 `DESIGN.md` 寫一行理由。不要為了外觀一致而改變操作流程。
 
 ## 主色
 
-主色屬於產品識別，不納入嚴格規則。產品提供 `--color-brand-primary`、`--color-brand-hover`、`--color-brand-subtle`，共用元件自動取用。深色主題或特殊畫面可直接覆寫：
+主色屬於產品識別，不納入嚴格規則。產品提供 `--color-brand-primary`、`--color-brand-hover`、`--color-brand-subtle`，共用元件自動取用。深色主題的主色見 [projects.json](projects.json) 的 `accentDark`：
 
 ```css
-:root.dark { --ds-accent: #cbbaff; --ds-surface: #192b3b; --ds-lane: #132333; --ds-neutral-soft: #25394b; }
+:root {
+  --color-brand-primary: light-dark(#326894, #86b9e3);
+  --color-brand-hover: light-dark(#245278, color-mix(in srgb, #86b9e3 70%, #fff));
+  --color-brand-subtle: light-dark(#edf3f8, color-mix(in srgb, #86b9e3 16%, var(--ds-dark-surface)));
+}
 ```
 
+主色實心按鈕的文字用 `var(--ds-on-accent)`，深色主題是亮底深字。
+
 主色只用在主要動作、目前位置與連結。一個畫面最多一顆主色實心按鈕。狀態色只表達狀態。
+
+## 深色主題
+
+每個產品都支援淺色與深色，預設跟隨系統。
+
+- 顏色一律寫成 `light-dark(淺色, 深色)`，不另寫一份深色樣式，也不用 `.dark` 類別判斷。底色、文字與邊框的深色值引用 `--ds-dark-*`，全線相同。
+- 由深到淺依序是頁面底、看板欄、面板、移入狀態。層次靠明度與細線，不靠陰影。
+- 側欄保留品牌深色並壓低明度，右側加一條 `--ds-line`，不可比面板亮。
+- 切換器有「系統、淺色、深色」三個選項，用 `.ds-pref` 加 `.ds-switch`，放在「更多功能」或帳號選單內。登入頁放在右上角。介面上不另設常駐按鈕。
+- `<head>` 依序放 `<meta name="color-scheme" content="light dark">` 與 [theme.js](ui/theme.js)，避免載入時閃白。程式讀寫主題一律透過 `window.dogstackTheme` 與 `dogstack:theme` 事件，產品不另存一份。
+- 圖表、關聯圖與程式碼區同步換色。以程式繪製的內容在 `dogstack:theme` 事件重畫。
+- 登入插畫區用 `.ds-art`。插畫融入底色，不加白框。深色主題的 `--ds-art-ground` 用中明度的品牌灰，讓插畫線條看得清楚。
+- 使用者上傳的圖片、測試截圖與外部報告維持原色。官網維持淺色，內嵌展示以 `?theme=light` 固定。
+- 列印一律使用淺色。
 
 ## 文字
 
@@ -57,6 +77,7 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 | 分頁 | 同一對象的不同任務或設定 | `.ds-tabs > .ds-tab`，圖示在前。換網址用 `<nav>`、`<a>` 與 `aria-current="page"`；原地切換用 `role="tablist"`、`role="tab"` 與 `aria-selected` |
 | 切換鈕 | 同一份資料換檢視方式 | `.ds-switch > button.ds-option[aria-pressed]` |
 | 下拉選單 | 從固定選項擇一 | 原生 `<select>`，不需加類別。隱形疊放等特殊用途加 `.ds-native` 排除 |
+| 偏好列 | 選單內的主題、語言 | `.ds-pref > span + .ds-switch` |
 | 工具列 | 左側範圍，右側搜尋、篩選、主要動作 | `.ds-toolbar > … + .ds-toolbar-end` |
 | 面板 | 一組內容 | `.ds-panel > .ds-panel-head` |
 | 分組 | 同一頁內多組設定或內容 | `.ds-group`，標題用面板標題或 `.ds-group-title` |
@@ -74,7 +95,7 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 
 - 一律使用原生 `<select>`，箭頭、選項清單、勾選與焦點樣式由共用元件提供，產品不另畫箭頭。
 - 桌面版 Chrome、Edge 135 以上與 Safari 27 以上顯示共用選項清單。Firefox 與觸控裝置使用系統選單，箭頭維持一致。
-- 箭頭由 CSS 繪製，顏色跟隨文字，深色主題只需覆寫文字、底色與主色變數。產品不使用內嵌圖片當箭頭，正式站的內容安全政策可能會擋下。
+- 箭頭由 CSS 繪製，顏色跟隨文字，深色主題不需另外處理。產品不使用內嵌圖片當箭頭，正式站的內容安全政策可能會擋下。
 - 選項寬度不再撐開控制項，請由版面給定寬度，避免選取後跳動。
 - 需要搜尋、多選或遠端載入選項時，使用產品自己的元件，外觀比照本節。
 
@@ -118,5 +139,5 @@ Husky 的工單看板與 Airedale 的案件看板使用同一組元件：
 ## 各產品必須做到
 
 1. `DESIGN.md` 開頭與 `AGENTS.md` 寫明：介面工作先讀本 repo 的 `DESIGN.md`，衝突時嚴格共用層以本 repo 為準。
-2. 副本位置登記在 [projects.json](projects.json)，內容與 [ui/dogstack.css](ui/dogstack.css) 完全相同，並在產品樣式之後載入。
+2. 副本位置登記在 [projects.json](projects.json)，內容與 [ui/dogstack.css](ui/dogstack.css)、[ui/theme.js](ui/theme.js) 完全相同，並在產品樣式之後載入。
 3. 保留的差異逐項寫在產品的 `DESIGN.md`。

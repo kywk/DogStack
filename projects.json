@@ -1,30 +1,44 @@
 {
   "whippet": {
     "accent": "#3654ad",
-    "ui": "apps/web/src/dogstack.css"
+    "accentDark": "#a3b5f3",
+    "ui": "apps/web/src/dogstack.css",
+    "theme": "apps/web/public/theme.js"
   },
   "airedale": {
     "accent": "#147566",
-    "ui": "packages/ui/src/dogstack.css"
+    "accentDark": "#66c6b3",
+    "ui": "packages/ui/src/dogstack.css",
+    "theme": "apps/airedale-web/public/theme.js"
   },
   "husky": {
     "accent": "#326894",
-    "ui": "web/src/dogstack.css"
+    "accentDark": "#86b9e3",
+    "ui": "web/src/dogstack.css",
+    "theme": "web/public/theme.js"
   },
   "corgi": {
     "accent": "#176b83",
-    "ui": "ui/admin/src/styles/dogstack.css"
+    "accentDark": "#6fc0d8",
+    "ui": "ui/admin/src/styles/dogstack.css",
+    "theme": "ui/admin/public/theme.js"
   },
   "bloodhound": {
     "accent": "#a65718",
-    "ui": "web/dogstack.css"
+    "accentDark": "#eba066",
+    "ui": "web/dogstack.css",
+    "theme": "web/theme.js"
   },
   "charlotte": {
     "accent": "#6950ad",
-    "ui": "web/src/dogstack.css"
+    "accentDark": "#bfadf5",
+    "ui": "web/src/dogstack.css",
+    "theme": "web/public/theme.js"
   },
   "pointer": {
     "accent": "#a84246",
-    "ui": "apps/web/src/dogstack.css"
+    "accentDark": "#f09ca0",
+    "ui": "apps/web/src/dogstack.css",
+    "theme": "apps/web/public/theme.js"
   }
 }

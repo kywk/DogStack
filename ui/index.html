@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script src="theme.js"></script>
 <title>DogStack 共用元件</title>
 <link rel="icon" href="data:,">
 <style>
-:root { --color-brand-primary: #326894; --color-brand-hover: #245278; --color-brand-subtle: #edf3f8; }
+:root { --color-brand-primary: light-dark(#326894, #86b9e3); --color-brand-hover: light-dark(#245278, #abd0ee); --color-brand-subtle: light-dark(#edf3f8, color-mix(in srgb, #86b9e3 16%, #1a2128)); }
 * { box-sizing: border-box; }
-body { margin: 0; background: #f5f7fa; color: #1c293b; font: 14px/1.6 Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
+body { margin: 0; background: var(--ds-ground); color: var(--ds-text); font: 14px/1.6 Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
 main { max-width: 1280px; margin: 0 auto; padding: 24px; }
 .demo { margin-top: 40px; }
 .demo > h2 { margin: 0 0 12px; font-size: 18px; }
-input, select, .btn { padding: 0 12px; min-height: 36px; border: 1px solid #b9c4d0; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+input, select, .btn { padding: 0 12px; min-height: 36px; border: 1px solid light-dark(#b9c4d0, var(--ds-dark-field)); border-radius: 8px; background-color: var(--ds-surface); color: inherit; font: inherit; }
 .btn { min-height: 36px; font-weight: 600; cursor: pointer; }
-.btn.primary { border-color: var(--ds-accent); background: var(--ds-accent); color: #fff; }
+.btn.primary { border-color: var(--ds-accent); background: var(--ds-accent); color: var(--ds-on-accent); }
 svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 <link rel="stylesheet" href="dogstack.css">
@@ -34,7 +36,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 <main>
   <header class="ds-head">
     <h1 class="ds-title">DogStack 共用元件</h1>
-    <div class="ds-actions"><label>主色 <select id="brand"></select></label></div>
+    <div class="ds-actions"><label>主色 <select id="brand"></select></label><div class="ds-pref"><span id="theme-label">主題</span><div class="ds-switch" role="group" aria-labelledby="theme-label" id="theme"><button class="ds-option" type="button" value="system">系統</button><button class="ds-option" type="button" value="light">淺色</button><button class="ds-option" type="button" value="dark">深色</button></div></div></div>
     <p class="ds-lead">結構與尺寸全線相同，主色由各專案覆寫。</p>
   </header>
 
@@ -78,15 +80,23 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 </main>
 <script type="module">
 const brands = {
-  Husky: ['#326894', '#245278', '#edf3f8'], Airedale: ['#147566', '#0e5c50', '#eaf4f1'],
-  Whippet: ['#3654ad', '#29438f', '#eff1f8'], Corgi: ['#176b83', '#10546a', '#ecf3f5'],
-  Bloodhound: ['#a65718', '#88430f', '#fcf1e6'], Charlotte: ['#6950ad', '#543b94', '#f3f1f8'],
-  Pointer: ['#a84246', '#8d3339', '#f8f0f0'],
+  Husky: ['#326894', '#245278', '#edf3f8', '#86b9e3'], Airedale: ['#147566', '#0e5c50', '#eaf4f1', '#66c6b3'],
+  Whippet: ['#3654ad', '#29438f', '#eff1f8', '#a3b5f3'], Corgi: ['#176b83', '#10546a', '#ecf3f5', '#6fc0d8'],
+  Bloodhound: ['#a65718', '#88430f', '#fcf1e6', '#eba066'], Charlotte: ['#6950ad', '#543b94', '#f3f1f8', '#bfadf5'],
+  Pointer: ['#a84246', '#8d3339', '#f8f0f0', '#f09ca0'],
 }
 const brand = document.querySelector('#brand')
 brand.replaceChildren(...Object.keys(brands).map(name => new Option(name)))
-brand.addEventListener('change', () => ['primary', 'hover', 'subtle'].forEach((key, i) =>
-  document.documentElement.style.setProperty(`--color-brand-${key}`, brands[brand.value][i])))
+brand.addEventListener('change', () => {
+  const [primary, hover, subtle, dark] = brands[brand.value]
+  const colors = { primary: [primary, dark], hover: [hover, `color-mix(in srgb, ${dark} 70%, #fff)`], subtle: [subtle, `color-mix(in srgb, ${dark} 16%, #1a2128)`] }
+  for (const [key, pair] of Object.entries(colors)) document.documentElement.style.setProperty(`--color-brand-${key}`, `light-dark(${pair})`)
+})
+const options = [...document.querySelectorAll('#theme button')]
+const mark = () => options.forEach(button => button.setAttribute('aria-pressed', button.value === dogstackTheme.choice))
+options.forEach(button => button.addEventListener('click', () => dogstackTheme.set(button.value)))
+addEventListener('dogstack:theme', mark)
+mark()
 
 const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`
 const lanes = [
