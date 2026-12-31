@@ -1,5 +1,5 @@
 /*
- * DogStack 1.5.0 — 主題切換。由 DogStack repo 同步，請勿在各專案手改。
+ * DogStack 1.6.0 — 主題切換。由 DogStack repo 同步，請勿在各專案手改。
  * 在 <head> 以 <script src="theme.js"></script> 載入，不加 defer 或 type="module"，畫面出現前就套用。
  * 沒有儲存選擇時跟隨系統。網址帶 ?theme=light 或 ?theme=dark 時固定主題且不儲存，供官網內嵌展示使用。
  */

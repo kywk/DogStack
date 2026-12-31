@@ -1,5 +1,5 @@
 ---
-design-version: 1.5.0
+design-version: 1.6.0
 applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 ---
 
@@ -41,9 +41,11 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 - 由深到淺依序是頁面底、看板欄、面板、移入狀態。層次靠明度與細線，不靠陰影。
 - 側欄保留品牌深色並壓低明度，右側加一條 `--ds-line`，不可比面板亮。
 - 切換器有「系統、淺色、深色」三個選項，位置見「主題與語言選單」。
-- `<head>` 依序放 `<meta name="color-scheme" content="light dark">` 與 [theme.js](ui/theme.js)，避免載入時閃白。程式讀寫主題一律透過 `window.dogstackTheme` 與 `dogstack:theme` 事件，產品不另存一份。
+- `<head>` 依序放 `<meta name="color-scheme" content="light dark">` 與 [theme.js](ui/theme.js)，避免載入時閃白。建置工具會改寫 `light-dark()`，驗收時要看建置後的檔案。程式讀寫主題一律透過 `window.dogstackTheme` 與 `dogstack:theme` 事件，產品不另存一份。
 - 圖表、關聯圖與程式碼區同步換色。以程式繪製的內容在 `dogstack:theme` 事件重畫。
-- 登入插畫區用 `.ds-art`。插畫融入底色，不加白框。深色主題的 `--ds-art-ground` 用中明度的品牌灰，讓插畫線條看得清楚。
+- 登入插畫區用 `.ds-art`。插畫融入底色，不加白框。深色主題用 `--ds-dark-art`，由主色自動混出中明度灰，讓插畫線條看得清楚，產品不另訂色碼。已去背的插畫取消 `mix-blend-mode`。
+- 主色與共用危險色相近的產品可覆寫 `--ds-danger` 與 `--ds-danger-soft` 的深色值，危險狀態一律帶文字。
+- 為深色設計的頁面可固定單一主題，例如架構關聯圖。該頁不顯示主題列，列印仍用淺色。
 - 使用者上傳的圖片、測試截圖與外部報告維持原色。官網維持淺色，內嵌展示以 `?theme=light` 固定。
 - 列印一律使用淺色。
 
@@ -52,7 +54,7 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 主題與語言一律收在同一個選單，相鄰兩列，主題在上、語言在下。頂列、側欄與頁面其他位置不另設主題或語言控制項。
 
 - 登入後放在側欄底部「更多功能」或帳號選單，每列用 `.ds-pref` 加 `.ds-switch`。語言選項為「繁體中文、English」。
-- 登入頁在右上角放一顆 `.ds-prefs-button`，文字為「顯示設定」，以 `popovertarget` 開啟 `.ds-prefs[popover]`，內容與登入後相同。
+- 登入頁在右上角放一顆 `.ds-prefs-button`，文字為「顯示設定」，以 `popovertarget` 開啟 `.ds-prefs[popover]`，內容與登入後相同。窄畫面自動只顯示圖示，文字仍保留給輔助工具。
 - 切換後選單保持開啟，立即套用，不重新載入、不遺失未送出的輸入。
 
 ```html
