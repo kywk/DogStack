@@ -1,5 +1,5 @@
 ---
-design-version: 1.2.0
+design-version: 1.3.0
 applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 ---
 
@@ -59,13 +59,14 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 | 下拉選單 | 從固定選項擇一 | 原生 `<select>`，不需加類別。隱形疊放等特殊用途加 `.ds-native` 排除 |
 | 工具列 | 左側範圍，右側搜尋、篩選、主要動作 | `.ds-toolbar > … + .ds-toolbar-end` |
 | 面板 | 一組內容 | `.ds-panel > .ds-panel-head` |
+| 分組 | 同一頁內多組設定或內容 | `.ds-group`，標題用面板標題或 `.ds-group-title` |
 | 並排面板 | 多個面板並排 | `.ds-grid > .ds-panel`，欄數由產品設定 |
 | 詳情 | 主內容加右側資訊 | `.ds-detail > main + aside`，屬性用 `dl.ds-facts` |
 | 狀態 | 狀態文字，搭配圖示或明確文字 | `.ds-status[data-tone="info｜success｜warning｜danger｜accent"]` |
 | 看板 | 依階段排列工作 | 見下方 |
 | 空狀態 | 沒有資料 | `.ds-empty` |
 
-分頁與切換鈕不可混用：內容不同用分頁，內容相同只換呈現方式用切換鈕。分頁超過八個時先檢查能否合併，窄螢幕橫向捲動。右側內容區需要處理多種任務或設定時，優先使用分頁，避免一頁長捲動。分頁最多兩層，第二層加 `data-level="2"`，以淺色底區分。
+分頁與切換鈕不可混用：內容不同用分頁，內容相同只換呈現方式用切換鈕。分頁超過八個時先檢查能否合併，窄螢幕橫向捲動。右側內容區需要處理多種任務或設定時，優先使用分頁，避免一頁長捲動。**一個畫面只放一排分頁。** 已在分頁內的內容改用 `.ds-group` 分組，組內間距小、組間間距大，每組有清楚標題。單筆詳情有自己的分頁時，收起上一層分頁，由頁首路徑返回。同一清單只換類型或階段時用切換鈕。左右分欄各自的面板與對話框可有自己的分頁。
 
 提醒、錯誤與高風險資訊放在分頁上方，不可只藏在某個分頁內。
 
