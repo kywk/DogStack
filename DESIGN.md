@@ -1,9 +1,11 @@
 ---
-design-version: 1.7.0
+design-version: 1.8.0
 applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 ---
 
 # DogStack 共用設計規範
+
+[English](docs/en/DESIGN.md) | 繁體中文
 
 全線產品要看得出是同一系列，也要保留各自的主色與工作方式。功能相近的畫面使用相同元件，功能落差大的畫面以產品自己的元件為主。
 
@@ -43,17 +45,25 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 - 切換器有「系統、淺色、深色」三個選項，位置見「主題與語言選單」。
 - `<head>` 依序放 `<meta name="color-scheme" content="light dark">` 與 [theme.js](ui/theme.js)，避免載入時閃白。建置工具會改寫 `light-dark()`，驗收時要看建置後的檔案。程式讀寫主題一律透過 `window.dogstackTheme` 與 `dogstack:theme` 事件，產品不另存一份。
 - 圖表、關聯圖與程式碼區同步換色。以程式繪製的內容在 `dogstack:theme` 事件重畫。
-- 登入插畫區用 `.ds-art`。插畫融入底色，不加白框。深色主題用 `--ds-dark-art`，由主色自動混出中明度灰，讓插畫線條看得清楚，產品不另訂色碼。已去背的插畫取消 `mix-blend-mode`。
+- 登入頁左側的插畫區不隨主題變暗，見「登入頁」。
 - 主色與共用危險色相近的產品可覆寫 `--ds-danger` 與 `--ds-danger-soft` 的深色值，危險狀態一律帶文字。
 - 為深色設計的頁面可固定單一主題，例如架構關聯圖。該頁不顯示主題列，列印仍用淺色。
 - 使用者上傳的圖片、測試截圖與外部報告維持原色。官網維持淺色，內嵌展示以 `?theme=light` 固定。
 - 列印一律使用淺色。
 
+## 登入頁
+
+- 桌面分左右兩側：左側是插畫、產品名稱與一句說明，右側是表單。窄畫面改為上下排列。
+- 左側插畫與該產品 README 的 HERO 圖相同。原圖放在 `docs/assets/brand/hero.png`，介面使用由它轉出的 WebP，寬 1280px、150 KB 以內。更換 HERO 圖時兩處一起更新。
+- 左側加 `.ds-art`，固定使用淺色底與深色字，兩種主題看起來相同。只有右側的底色、欄位與按鈕隨主題切換。
+- 產品以 `--ds-art-ground` 設定淺色底，直接寫色碼，不引用其他變數或 `light-dark()`，否則建置後可能在深色主題變暗。白底插畫會融入底色，已去背的插畫取消 `mix-blend-mode`。
+- 插畫旁已有產品名稱與說明時，`alt` 留空。
+
 ## 主題與語言選單
 
 主題與語言一律收在同一個選單，相鄰兩列，主題在上、語言在下。頂列、側欄與頁面其他位置不另設主題或語言控制項。
 
-- 登入後放在側欄底部「更多功能」或帳號選單，每列用 `.ds-pref` 加 `.ds-switch`。語言選項為「繁體中文、English」。
+- 登入後放在側欄底部「更多功能」或帳號選單，每列用 `.ds-pref` 加 `.ds-switch`。語言選項由語言包的 `manifest.json` 產生，名稱用該語言自己的寫法。超過三種語言時改用原生 `<select>`。
 - 登入頁在右上角放一顆 `.ds-prefs-button`，文字為「顯示設定」，以 `popovertarget` 開啟 `.ds-prefs[popover]`，內容與登入後相同。窄畫面自動只顯示圖示，文字仍保留給輔助工具。
 - 切換後選單保持開啟，立即套用，不重新載入、不遺失未送出的輸入。
 
@@ -65,18 +75,16 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 </div>
 ```
 
-## 中英文介面
+## 多語系介面
 
-每個產品都提供繁體中文與英文，預設繁體中文。
+每個產品以語言包提供介面文字，目前有繁體中文與英文，預設繁體中文。檔案格式、載入方式、後端代碼與新增語言的步驟見[架構規範](ARCHITECTURE.md#多語系)。這裡只規範畫面與用字。
 
-- 語言狀態只透過 `window.dogstackLocale` 與 `dogstack:locale` 事件，由 [theme.js](ui/theme.js) 在畫面出現前設好 `<html lang>`。產品不另存一份。
-- 介面文字全部放進兩份對照表，鍵相同，缺一個鍵就讓建置或測試失敗。含按鈕、欄位、提示、錯誤、空狀態、對話框、`aria-label`、`title`、分頁標題與通知。
+- 介面文字含按鈕、欄位、提示、錯誤、空狀態、對話框、`aria-label`、`title`、分頁標題與通知，全部放進語言包。
 - 使用者輸入、工單標題、留言、AI 產出、日誌、程式碼、代號與外部資料維持原文。
-- 後端回傳的錯誤以錯誤代碼對應譯文。沒有代碼的訊息照原文顯示，不用字串比對猜測。
-- 句子整句翻譯，數字用參數代入，不拼接片段。英文注意單複數。
-- 日期、時間與數字用 `Intl` 依介面語言格式化，時區不變。
+- 句子整句翻譯，數字用參數代入，不拼接片段。
+- 日期、時間與數字依介面語言格式化，時區不變。
 - 英文用句首大寫（Sentence case），按鈕用動詞開頭，不加句點、驚嘆號與客套話。
-- 英文較長，導覽、按鈕與狀態標籤不得截斷成看不懂的字。欄位標題可換行，不縮小字級。
+- 不同語言長度不同，導覽、按鈕與狀態標籤不得截斷成看不懂的字。欄位標題可換行，不縮小字級。版面不依賴某個語言的字數。
 
 全線同義的詞用同一個譯法：
 
@@ -103,7 +111,7 @@ applies-to: [whippet, airedale, husky, corgi, bloodhound, charlotte, pointer]
 - 字重三級：內文 400，控制項與標籤 600，標題 700。
 - 內文行高 1.5～1.7，中文字距為 0。中文不用斜體，標籤不用全大寫加寬字距。
 - 按鈕、標籤與標題不加句號。完整句子保留句號。
-- `<html lang>` 使用 `zh-Hant` 系列，標題平衡換行，標點依嚴格規則換行。
+- `<html lang>` 由 `theme.js` 設為目前語言的標籤，標題平衡換行，標點依嚴格規則換行。
 
 ## 版面
 
@@ -189,4 +197,5 @@ Husky 的工單看板與 Airedale 的案件看板使用同一組元件：
 
 1. `DESIGN.md` 開頭與 `AGENTS.md` 寫明：介面工作先讀本 repo 的 `DESIGN.md`，衝突時嚴格共用層以本 repo 為準。
 2. 副本位置登記在 [projects.json](projects.json)，內容與 [ui/dogstack.css](ui/dogstack.css)、[ui/theme.js](ui/theme.js) 完全相同，並在產品樣式之後載入。
-3. 保留的差異逐項寫在產品的 `DESIGN.md`。
+3. 語言包、後端代碼與文件語言符合 [ARCHITECTURE.md](ARCHITECTURE.md)。
+4. 保留的差異逐項寫在產品的 `DESIGN.md`。

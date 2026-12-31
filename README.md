@@ -1,28 +1,50 @@
 # DogStack
 
-DogStack 是 Whippet、Airedale、Husky、Corgi、Bloodhound、Charlotte、Pointer 的父專案，存放跨專案共用的設計與元件。各產品的功能、規格與部署仍在各自的 repo。
+English | [繁體中文](README.zh-TW.md)
 
-| 路徑 | 內容 |
-|---|---|
-| [DESIGN.md](DESIGN.md) | 全線共用設計規範，分為嚴格共用、可覆寫、各自負責三層 |
-| [AGENTS.md](AGENTS.md) | 修改共用內容與套用到各專案的流程 |
-| [projects.json](projects.json) | 專案清單、主色與共用檔位置 |
-| [ui/](ui/) | 共用 UI 元件：[dogstack.css](ui/dogstack.css) 與[展示頁](ui/index.html) |
+Shared design, UI components and language pack tooling for a family of self-hosted engineering tools: Whippet, Airedale, Husky, Corgi, Bloodhound, Charlotte and Pointer.
 
-日後的共用元件或跨專案設計各自開一個頂層目錄，並在上表登記。
+## Why
 
-## 使用方式
+The seven products are built with React, Vue and plain JavaScript, live in separate repositories and are released independently. Without a common base, the same board, settings page or sign-in screen drifts apart in each of them, and every new language means solving the same problems seven times.
 
-七個專案分別使用 React、Vue 與原生 JS，因此共用元件是不綁框架的 CSS，加上[固定的標記結構](DESIGN.md#元件與標記)。各專案保留一份內容相同的副本，建置時不需要連到本 repo。
+## How it works
+
+DogStack keeps one source for what must be the same and leaves the rest to each product.
+
+- **Components without a framework.** One CSS file and a [fixed markup structure](docs/en/DESIGN.md#components-and-markup). Each product sets its own brand color.
+- **Light and dark themes, and language choice.** One small script applies both before the first paint.
+- **Language packs.** Plain JSON files, a runtime of about 100 lines and a checker for CI. [Adding a language](docs/en/ARCHITECTURE.md#adding-a-language) needs no code changes.
+- **Copies, not a package.** A script copies the shared files into each repository, so products build without network access to this one.
+
+## Quick start
+
+Requires Node.js 22 or later. There is nothing to install.
 
 ```sh
-node ui/sync.mjs                 # 同步到同層目錄的七個專案
-node ui/sync.mjs --check         # 只核對副本是否一致
-node ui/sync.mjs --check husky   # 指定專案
+open ui/index.html                    # browse the components, themes and brand colors
+node ui/sync.mjs                      # copy shared files to sibling project folders
+node ui/sync.mjs --check husky        # verify that a project's copies are current
+node --test i18n/dogstack-i18n.test.mjs
 ```
 
-`--root` 指定專案所在的上層目錄，`--branch` 指定 worktree 目錄名稱。直接用瀏覽器開啟 `ui/index.html` 可檢視元件並切換各專案主色。
+`--root` sets the folder that holds the projects, and `--branch` names a worktree folder inside each one.
 
-## 來源
+## Documentation
 
-文字與介面整理原則參考 [Unslop](https://github.com/heydamir/unslop)，作者 Damir Sokolovsky，CC BY 4.0。
+| Document | Contents |
+|---|---|
+| [Design](docs/en/DESIGN.md) | Layout, components, themes, sign-in page and wording |
+| [Architecture](docs/en/ARCHITECTURE.md) | Language packs, server codes and documentation languages |
+| [projects.json](projects.json) | Projects, brand colors and where their copies live |
+| [AGENTS.md](AGENTS.md) | How to change shared files (Traditional Chinese) |
+
+## Contributing
+
+Change shared files here, never in a product's copy. Read [AGENTS.md](AGENTS.md) first, then open an issue or pull request with 1440px and 390px screenshots for visual changes.
+
+## License and credits
+
+Copyright 2026 yu-zhi.chen. Licensed under the [Apache License 2.0](LICENSE). Keep the [NOTICE](NOTICE) when you redistribute it.
+
+The interface and writing principles draw on [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0.
