@@ -13,7 +13,7 @@
 | 介面文字 | `apps/web/src/locales/{zh-TW,en}/*.ts`，自製 `i18n.ts`，英文按需載入 | `apps/airedale-web/src/locales/*.ts`，同一檔放兩種語言，自製 `locale.ts` |
 | 後端代碼 | 錯誤多數已有代碼，總覽健康提醒等仍缺 | 多數產生的句子沒有代碼 |
 | README HERO 圖 | `docs/assets/brand/hero.png` | `docs/assets/brand/hero.png` |
-| 授權 | 尚無 `LICENSE`，待決定 | MIT |
+| 授權 | Apache 2.0，已加入 `LICENSE` 與 `NOTICE` | MIT |
 | 根目錄 README | 已有英文與中文兩份，需依新結構檢視 | 只有中文 |
 
 1.8.0 與 1.7.0 相容：`theme.js` 沒有 `data-locales` 時仍支援原本兩種語言，所以跟進前不必急著同步。同步 `dogstack.css` 時必須同時完成登入頁，因為 `--ds-dark-art` 已移除。
