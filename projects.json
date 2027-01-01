@@ -49,6 +49,8 @@
     "accent": "#a84246",
     "accentDark": "#f09ca0",
     "ui": "apps/web/src/dogstack.css",
-    "theme": "apps/web/public/theme.js"
+    "theme": "apps/web/public/theme.js",
+    "i18n": "apps/web/src/i18n",
+    "i18nCheck": "apps/web/scripts/dogstack-i18n-check.mjs"
   }
 }
